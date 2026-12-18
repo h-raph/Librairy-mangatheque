@@ -8,14 +8,15 @@
     max-width: 720px;
 
     &__titre {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 1.5rem;
+        display: grid;
+        gap: 2px;
+        font-size: 1.7rem;
     }
 
-    &__kanji {
-        @include kanji(1.7rem);
+    // petit mot manuscrit au-dessus du titre
+    &__mot {
+        @include main(1.4rem);
+        justify-self: start;
     }
 
     &__danger {

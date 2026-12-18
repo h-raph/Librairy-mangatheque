@@ -1,55 +1,51 @@
-// Module : header (bandeau de laque noire, liseré vermillon)
+// Module : header (en-tête collant du portfolio : transparent, puis flouté au défilement)
 
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .header {
-    color: var(--couleur-encre-texte);
-    background: var(--couleur-encre);
-    border-bottom: 3px solid var(--couleur-accent);
-    box-shadow: 0 3px 0 var(--couleur-or);
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
+
+    // posé par theme.js dès qu'on a un peu défilé
+    &.est-defile {
+        background: var(--couleur-entete);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom-color: var(--couleur-bordure);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    }
 
     &__inner {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: var(--espace);
         min-height: $hauteur-header;
     }
 
     &__logo {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: .4rem;
+        margin-right: auto;
+        font: 800 1.6rem/1 var(--police-titre);
+        color: var(--couleur-texte);
     }
 
-    // Sceau hanko rouge
-    &__sceau {
-        display: inline-grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        font-family: var(--police-pinceau);
-        font-size: 1.45rem;
-        line-height: 1;
-        color: var(--couleur-surface);
-        background: var(--couleur-accent);
-        border-radius: 3px;
-        box-shadow: inset 0 0 0 2px rgb(248 242 228 / 0.35);
-        transform: rotate(-5deg);
-        transition: transform var(--transition);
+    // feuille qui tourne au survol (comme le logo du portfolio)
+    &__feuille {
+        width: 22px;
+        height: 22px;
+        color: var(--couleur-accent);
+        transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
     }
 
-    &__logo:hover &__sceau {
-        transform: rotate(0deg) scale(1.05);
+    &__logo:hover &__feuille {
+        transform: rotate(200deg);
     }
 
     &__nom {
-        font-family: var(--police-titre);
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-        // Sur téléphone, le sceau seul suffit : on laisse la place au menu
+        // Sur téléphone, la feuille seule suffit : on laisse la place au menu et au bouton de thème
         @include sous(mobile) {
             position: absolute;
             width: 1px;
@@ -60,6 +56,71 @@
     }
 
     &__logo-accent {
-        color: var(--couleur-or);
+        color: var(--couleur-accent);
+    }
+}
+
+// ---------- Bouton soleil / lune (theme.js) ----------
+.theme-bouton {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 50%;
+    background: var(--couleur-surface);
+    color: var(--couleur-accent);
+    box-shadow: 0 3px 0 var(--couleur-fond-2);
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    svg {
+        grid-area: 1 / 1;
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .3s ease;
+    }
+
+    // en thème nuit on montre le soleil (pour passer au clair), et inversement
+    &__lune {
+        stroke: none !important;
+        opacity: 0;
+        transform: rotate(-90deg) scale(.4);
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 var(--couleur-fond-2);
+
+        svg {
+            transform: rotate(40deg);
+        }
+    }
+
+    &:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--couleur-fond-2);
+    }
+
+    @include sous(mobile) {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+:root[data-theme="clair"] .theme-bouton {
+    .theme-bouton__soleil {
+        opacity: 0;
+        transform: rotate(90deg) scale(.4);
+    }
+
+    .theme-bouton__lune {
+        opacity: 1;
+        transform: none;
     }
 }

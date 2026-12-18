@@ -87,26 +87,27 @@ Le JavaScript s'appuie sur des attributs `data-…` plutôt que sur les classes 
 
 ---
 
-## 5. La nouvelle DA : Japon féodal
+## 5. La nouvelle DA : celle du portfolio
 
-Thème **« washi & sumi »**, inspiré du papier japonais, de l'encre et des sceaux.
+Le site reprend la DA de l'accueil de mon portfolio (dépôt `h-raph/Portfolio`) : un **lo-fi d'automne**, avec des feuilles, un chat et deux ambiances.
 
-- **Couleurs :** fond papier washi (avec une légère texture), texte noir d'encre (*sumi*), **vermillon** des torii et des sceaux (*shu*), **indigo** (*ai*), vert **matcha** et une touche d'**or**.
-- **Typographies** (Google Fonts) : *Shippori Mincho* pour le texte et les titres, *Yuji Syuku*, au style pinceau, pour les kanji décoratifs.
-- **Logo :** un sceau rouge **hanko** avec le kanji 漫 (« manga »).
-- **Cartes :** chaque œuvre ressemble à un **rouleau suspendu** (*kakejiku*), avec une baguette de bois en haut. Le type est apposé comme un sceau, un peu de travers.
-- **Fiche :** la cover est montée comme un rouleau, avec une baguette en haut et en bas.
-- **Kanji décoratifs :** 書庫 (bibliothèque), 記録 (enregistrer), 物語 (histoire), 読書 (lecture), 選 (choisir).
-- **Bibliothèque vide :** un **ensō**, le cercle zen, autour du kanji 空 (« vide »).
-- **Pied de page :** une frise de vagues **seigaiha** (青海波) au-dessus d'un bandeau noir laqué.
-- **Formes :** angles presque droits, bordures fines et cadres doubles, comme du papier tendu.
+- **Deux thèmes :** **nuit** (bleu nuit, par défaut) et **clair** (beige d'automne). Le bouton **soleil / lune** de l'en-tête bascule de l'un à l'autre ; le choix est gardé dans `localStorage` (`assets/js/theme.js`, chargé dans le `<head>` pour éviter un flash de la mauvaise couleur). Toutes les couleurs sont des variables CSS (`--couleur-…`) générées depuis deux maps Sass (`$nuit` et `$clair`) dans `theme/_theme.scss`.
+- **Couleurs :** orange d'automne en accent, crème, rouille (manga), bleu du soir (manhwa), mousse (manhua), or pour les favoris. Une lueur de lune (ou de soleil) éclaire le fond en haut à droite, et un léger **grain de pellicule** anime toute la page.
+- **Typographies** (Google Fonts) : *Fraunces* pour les titres, *Nunito* pour le texte, *Caveat* pour les petits mots écrits à la main (« mes lectures », « l'histoire », « où j'en suis »…).
+- **Logo :** une feuille qui tourne au survol, suivie de « MangaThèque. ».
+- **En-tête :** transparent en haut de page, puis flouté avec une ombre dès qu'on défile. Les liens se soulignent d'une petite vague.
+- **Boutons :** pilules arrondies en relief (ombre pleine dessous), avec une feuille qui pivote sur le bouton principal.
+- **Cartes :** chaque œuvre est une photo-carte arrondie tenue par un **morceau de scotch**, qui penche un peu au survol. La cover de la fiche est montée de la même façon.
+- **Bibliothèque vide :** le chat du portfolio (qui remue la queue et cligne des yeux).
+- **Pied de page :** le **crépuscule** du portfolio (nuit étoilée ou coucher de soleil selon le thème), sous une frise de feuilles.
+- **Formes :** coins bien arrondis, pastilles pour les badges et les genres.
 
 ---
 
 ## 6. Version téléphone
 
-- **Filtres repliables :** sur un écran étroit, le panneau des filtres est replié et il suffit de toucher « Filtres » pour l'ouvrir. Un petit sceau rouge indique combien de filtres sont actifs. Le panneau reste ouvert d'une page à l'autre pendant la session, pour ne pas devoir le rouvrir à chaque filtre appliqué. Sur ordinateur, rien ne change.
-- **Header :** sur téléphone, seul le sceau 漫 est affiché à la place du nom complet, pour que le menu tienne sans déborder.
+- **Filtres repliables :** sur un écran étroit, le panneau des filtres est replié et il suffit de toucher « Filtres » pour l'ouvrir. Une petite pastille orange indique combien de filtres sont actifs. Le panneau reste ouvert d'une page à l'autre pendant la session, pour ne pas devoir le rouvrir à chaque filtre appliqué. Sur ordinateur, rien ne change.
+- **Header :** sur téléphone, seule la feuille est affichée à la place du nom complet, pour que le menu et le bouton de thème tiennent sans déborder.
 - **Utiliser le site depuis le téléphone (même Wi-Fi) :** lancer le serveur avec `php -S 0.0.0.0:8000` (le chemin complet est plus bas), puis ouvrir `http://192.168.1.73:8000` sur le téléphone. L'IP du Mac peut changer.
 
 ---

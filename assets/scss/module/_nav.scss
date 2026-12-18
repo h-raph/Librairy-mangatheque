@@ -1,38 +1,65 @@
+@use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-// Module : nav
+// Module : nav (liens soulignés d'une vague au survol, comme le portfolio)
 
 .nav {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: clamp(.6rem, 2vw, 1.2rem);
 
     &__lien {
-        padding: 8px 14px;
-        border-radius: var(--rayon-petit);
-        font-family: var(--police-titre);
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        color: rgb(233 223 201 / 0.7);
-        transition: color var(--transition), box-shadow var(--transition), background var(--transition);
+        position: relative;
+        padding: .3rem .1rem;
+        font-weight: 800;
+        color: var(--couleur-texte);
+        white-space: nowrap;
 
         @include sous(mobile) {
-            padding: 8px 10px;
             font-size: 0.95rem;
         }
 
-        &:hover {
-            color: var(--couleur-encre-texte);
-            box-shadow: inset 0 -2px 0 var(--couleur-accent);
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 6px;
+            background: $vague repeat-x left center / 20px 6px;
+            transition: width .35s ease;
         }
 
+        &:hover::after,
+        &:focus-visible::after {
+            width: 100%;
+        }
+
+        // « + Ajouter » : petit bouton orange en relief
         &--cta {
-            color: var(--couleur-surface);
+            padding: .45rem 1rem;
+            border-radius: var(--rayon-rond);
+            color: var(--couleur-creme);
             background: var(--couleur-accent);
+            box-shadow: 0 4px 0 var(--couleur-accent-ombre);
+            transition: transform .2s ease, box-shadow .2s ease;
+
+            &::after {
+                display: none;
+            }
 
             &:hover {
-                color: var(--couleur-surface);
-                background: var(--couleur-accent-fonce);
-                box-shadow: none;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 0 var(--couleur-accent-ombre);
+            }
+
+            &:active {
+                transform: translateY(3px);
+                box-shadow: 0 1px 0 var(--couleur-accent-ombre);
+            }
+
+            @include sous(mobile) {
+                padding: .4rem .75rem;
             }
         }
     }

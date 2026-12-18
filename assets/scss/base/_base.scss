@@ -1,6 +1,6 @@
 // Base — reset et éléments HTML nus
 
-@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
 
 *,
 *::before,
@@ -12,18 +12,49 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
-    @include washi;
     margin: 0;
     font-family: var(--police);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--couleur-texte);
-    background-color: var(--couleur-fond);
+    // lune (nuit) ou soleil (clair) en haut à droite, lueur chaude à gauche
+    background:
+        radial-gradient(60rem 30rem at 85% -5%, var(--couleur-lueur), transparent 60%),
+        radial-gradient(50rem 30rem at -10% 45%, var(--couleur-lueur-2), transparent 60%),
+        var(--couleur-fond);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+
+    // grain de pellicule sur toute la page
+    &::after {
+        content: "";
+        position: fixed;
+        inset: -50%;
+        z-index: 35;
+        pointer-events: none;
+        background-image: $grain;
+        opacity: .1;
+        animation: grain 1.2s steps(4) infinite;
+    }
+}
+
+@keyframes grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-4%, 3%); }
+    50% { transform: translate(3%, -5%); }
+    75% { transform: translate(-2%, 4%); }
+    100% { transform: translate(0, 0); }
 }
 
 ::selection {
-    color: var(--couleur-surface);
+    color: #2b1710;
     background: var(--couleur-accent);
 }
 
@@ -38,7 +69,8 @@ h1,
 h2,
 h3 {
     font-family: var(--police-titre);
-    line-height: 1.2;
+    font-weight: 800;
+    line-height: 1.15;
 }
 
 img {
@@ -85,6 +117,18 @@ button {
 }
 
 :focus-visible {
-    outline: 2px solid var(--couleur-accent);
-    outline-offset: 2px;
+    outline: 3px dashed var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+// Fondu des couleurs pendant le changement de thème (classe posée ~0,6 s par theme.js)
+:root.theme-bascule,
+:root.theme-bascule * {
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
 }

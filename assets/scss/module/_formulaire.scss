@@ -6,7 +6,7 @@
     @include cadre;
     display: grid;
     gap: 18px;
-    padding: 26px;
+    padding: 28px;
 
     &__ligne {
         display: grid;
@@ -24,14 +24,13 @@
     }
 
     &__label {
-        font-family: var(--police-titre);
         font-size: 0.9rem;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     &__champ {
         @include champ;
-        padding: 10px 12px;
+        padding: 10px 13px;
 
         &--texte {
             resize: vertical;
@@ -60,7 +59,7 @@
     // Bloc repliable de saisie manuelle
     &__manuel {
         padding: 14px;
-        border: 1px dashed var(--couleur-bordure);
+        border: 2px dashed var(--couleur-bordure);
         border-radius: var(--rayon-petit);
 
         &[open] {
@@ -73,7 +72,8 @@
     }
 
     &__manuel-titre {
-        font-size: 0.875rem;
+        font-size: 0.9rem;
+        font-weight: 700;
         color: var(--couleur-texte-doux);
         cursor: pointer;
 
@@ -84,6 +84,7 @@
 
     &__actions {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 }

@@ -9,14 +9,12 @@
         justify-content: center;
         gap: 8px;
         border: 1px solid transparent;
-        border-radius: var(--rayon-petit);
-        font-family: var(--police-titre);
-        font-weight: 700;
-        letter-spacing: 0.04em;
+        border-radius: var(--rayon-rond);
+        font-weight: 800;
         transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 
         &:active {
-            transform: scale(0.94);
+            transform: scale(0.92);
         }
     }
 
@@ -27,29 +25,32 @@
         stroke: currentColor;
         stroke-width: 1.8;
         stroke-linejoin: round;
-        transition: fill var(--transition);
+        transition: fill var(--transition), transform .5s cubic-bezier(.3, 1.6, .5, 1);
     }
 
-    // Sur une carte : médaillon de laque cerclé d'or (façon mon), aligné sur le sceau du type
+    &__bouton:hover &__icone {
+        transform: rotate(-15deg) scale(1.1);
+    }
+
+    // Sur une carte : petite pastille ronde en haut à gauche de la cover
     &--carte {
         position: absolute;
         top: 15px;
         left: 15px;
-        z-index: 1;
+        z-index: 3;
 
         .favori__bouton {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             padding: 0;
-            border-radius: 50%;
-            color: var(--couleur-encre-texte);
-            background: rgb(29 25 22 / 0.85);
-            border: 1px solid var(--couleur-or);
-            box-shadow: 0 0 0 2px rgb(29 25 22 / 0.35), 0 2px 6px rgb(0 0 0 / 0.35);
+            color: #fff3df;
+            background: rgba(11, 18, 34, .7);
+            border-color: rgba(255, 243, 223, .25);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
 
             &:hover {
-                color: #e6c35c;
-                background: var(--couleur-encre);
+                color: var(--couleur-or);
             }
         }
 
@@ -71,17 +72,18 @@
     // Sur la fiche : bouton pleine largeur sous la cover
     &--fiche .favori__bouton {
         width: 100%;
-        padding: 10px 18px;
+        padding: 11px 18px;
         color: var(--couleur-texte);
-        background: transparent;
-        border-color: var(--couleur-or);
+        background: var(--couleur-surface);
+        border-color: var(--couleur-bordure);
+        box-shadow: 0 4px 0 var(--couleur-fond-2);
 
         .favori__icone {
             color: var(--couleur-or);
         }
 
         &:hover {
-            background: rgb(176 141 60 / 0.12);
+            border-color: var(--couleur-or);
         }
     }
 }

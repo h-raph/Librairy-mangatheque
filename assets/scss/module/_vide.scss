@@ -1,26 +1,28 @@
-// Module : vide — un ensō (cercle zen) autour du kanji « vide »
+// Module : vide — le chat du portfolio attend qu'on remplisse la bibliothèque
 
 @use "../abstracts/mixins" as *;
 
 .vide {
     @include cadre;
+    position: relative;
     display: grid;
     justify-items: center;
-    gap: 18px;
+    gap: 14px;
     padding: 56px 24px;
     text-align: center;
 
-    &__enso {
-        @include kanji(3rem);
-        display: grid;
-        place-items: center;
+    &::before {
+        @include scotch(100px, -3deg);
+    }
+
+    &__chat {
         width: 110px;
-        height: 110px;
-        border: 5px solid var(--couleur-accent);
-        border-top-color: rgb(181 51 42 / 0.15);
-        border-left-color: rgb(181 51 42 / 0.6);
-        border-radius: 50%;
+        height: 99px;
         color: var(--couleur-texte);
+    }
+
+    &__mot {
+        @include main(1.9rem);
     }
 
     &__texte {

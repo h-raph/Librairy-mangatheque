@@ -1,30 +1,84 @@
-// Module : footer (vagues seigaiha au-dessus de la laque)
+// Module : footer — le crépuscule du portfolio, sous une frise de feuilles
 
 @use "../abstracts/mixins" as *;
 
 .footer {
     position: relative;
-    padding-block: 64px 24px;
-    color: var(--couleur-encre-texte);
-    background: var(--couleur-encre);
+    margin-top: 40px;
+    padding-block: 96px 0;
+    text-align: center;
+    color: var(--couleur-creme);
+    background: linear-gradient(180deg, transparent 0%, var(--couleur-pied-1) 30%, var(--couleur-pied-2) 65%, var(--couleur-pied-3) 100%);
 
     &::before {
-        @include seigaiha(var(--couleur-manhwa), var(--couleur-surface), 48px);
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 36px;
-        border-bottom: 3px solid var(--couleur-or);
-        opacity: 0.9;
+        @include frise-feuilles;
+        top: 6px;
+    }
+
+    &__inner {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        padding-bottom: 28px;
+    }
+
+    // le chat qui dort sur le bord du pied de page
+    &__chat {
+        width: 70px;
+        height: 63px;
+        color: var(--couleur-pied-3);
+    }
+
+    &__mot {
+        @include main(1.8rem);
+        color: var(--couleur-creme);
     }
 
     &__texte {
         font-size: 0.875rem;
-        text-align: center;
-        opacity: 0.8;
+        opacity: 0.85;
     }
 
     &__lien {
-        color: var(--couleur-or);
+        color: var(--couleur-feuille);
+        text-decoration: underline;
+        text-decoration-style: wavy;
+        text-underline-offset: 3px;
+    }
+
+    &__copy {
+        padding: 12px;
+        background: var(--couleur-pied-bas);
+        font-size: 0.85rem;
+        color: rgba(255, 243, 223, .75);
+    }
+}
+
+// --- Le chat qui vit : queue et clignement des yeux ---
+.chat__queue {
+    transform-origin: 80px 80px;
+    animation: remue 1.8s ease-in-out infinite;
+}
+
+.chat__oeil {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cligne 6s infinite;
+}
+
+@keyframes remue {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(16deg); }
+}
+
+@keyframes cligne {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat__queue,
+    .chat__oeil {
+        animation: none;
     }
 }

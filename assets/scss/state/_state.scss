@@ -6,15 +6,12 @@
     display: none !important;
 }
 
-.is-active.nav__lien {
-    color: var(--couleur-encre-texte);
-    box-shadow: inset 0 -2px 0 var(--couleur-accent);
+.is-active.nav__lien::after {
+    width: 100%;
 }
 
 .is-active.nav__lien--cta {
-    color: var(--couleur-surface);
     background: var(--couleur-accent-fonce);
-    box-shadow: inset 0 0 0 1px var(--couleur-or);
 }
 
 .is-error {
@@ -36,10 +33,11 @@
     }
 }
 
-// Œuvre possédée en physique : bouton plein, couleur d'encre
+// Œuvre possédée en physique : bouton plein, couleur de la feuille
 .bouton--secondaire.is-active {
-    color: var(--couleur-surface);
-    background: var(--couleur-encre);
+    color: var(--couleur-creme);
+    background: var(--couleur-succes);
+    border-color: transparent;
 }
 
 // Œuvre en favori : étoile pleine dorée
@@ -52,15 +50,14 @@
 }
 
 .favori--carte .favori__bouton.is-active {
-    color: #e6c35c;
-    background: var(--couleur-encre);
-    border-color: #e6c35c;
-    box-shadow: 0 0 0 2px rgb(230 195 92 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
+    border-color: var(--couleur-or);
+    box-shadow: 0 0 0 3px rgb(242 193 78 / 0.25), 0 2px 8px rgb(0 0 0 / 0.4);
 }
 
 .favori--fiche .favori__bouton.is-active {
-    color: var(--couleur-encre);
-    background: rgb(176 141 60 / 0.18);
+    color: var(--couleur-texte);
+    border-color: var(--couleur-or);
+    background: color-mix(in srgb, var(--couleur-or) 16%, var(--couleur-surface));
 }
 
 // Recherche en cours : spinner visible
