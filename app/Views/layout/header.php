@@ -17,6 +17,15 @@
     <script src="<?= e(asset('assets/js/theme.js')) ?>"></script>
 </head>
 <body class="l-page" data-base="<?= e(base_url()) ?>">
+    <!-- ciel étoilé en fond, thème nuit seulement (étoiles placées par Sass dans module/_ciel.scss) -->
+    <div class="ciel" aria-hidden="true">
+        <span class="ciel__etoiles ciel__etoiles--1"></span>
+        <span class="ciel__etoiles ciel__etoiles--2"></span>
+        <span class="ciel__etoiles ciel__etoiles--3"></span>
+        <span class="ciel__filante"></span>
+        <span class="ciel__filante ciel__filante--2"></span>
+    </div>
+
     <!-- Symboles réutilisés (feuille et chat du portfolio) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="feuille" viewBox="0 0 40 40">

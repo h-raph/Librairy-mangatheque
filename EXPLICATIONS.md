@@ -92,6 +92,7 @@ Le JavaScript s'appuie sur des attributs `data-…` plutôt que sur les classes 
 Le site reprend la DA de l'accueil de mon portfolio (dépôt `h-raph/Portfolio`) : un **lo-fi d'automne**, avec des feuilles, un chat et deux ambiances.
 
 - **Deux thèmes :** **nuit** (bleu nuit, par défaut) et **clair** (beige d'automne). Le bouton **soleil / lune** de l'en-tête bascule de l'un à l'autre ; le choix est gardé dans `localStorage` (`public/assets/js/theme.js`, chargé dans le `<head>` pour éviter un flash de la mauvaise couleur). Toutes les couleurs sont des variables CSS (`--couleur-…`) générées depuis deux maps Sass (`$nuit` et `$clair`) dans `resources/scss/theme/_theme.scss`.
+- **Ciel étoilé :** en thème nuit, le ciel du hero du portfolio est en fond fixe derrière tout le site : trois couches d'étoiles qui scintillent et deux étoiles filantes de temps en temps (`resources/scss/module/_ciel.scss`). Les étoiles sont placées au hasard par Sass à chaque compilation. Elles disparaissent en thème clair.
 - **Couleurs :** orange d'automne en accent, crème, rouille (manga), bleu du soir (manhwa), mousse (manhua), or pour les favoris. Une lueur de lune (ou de soleil) éclaire le fond en haut à droite, et un léger **grain de pellicule** anime toute la page.
 - **Typographies** (Google Fonts) : *Fraunces* pour les titres, *Nunito* pour le texte, *Caveat* pour les petits mots écrits à la main (« mes lectures », « l'histoire », « où j'en suis »…).
 - **Logo :** une feuille qui tourne au survol, suivie de « MangaThèque. ».

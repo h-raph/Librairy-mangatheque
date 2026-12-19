@@ -1,0 +1,127 @@
+// Module : ciel — le ciel étoilé du hero du portfolio, en fond fixe derrière tout le site (thème nuit)
+// Les étoiles sont des box-shadow placés au hasard à la compilation (math.random) :
+// 3 couches qui scintillent à des rythmes différents, + 2 étoiles filantes de temps en temps.
+// Chaque « npm run build:css » redistribue les étoiles.
+
+@use "sass:math";
+@use "sass:list";
+
+@function ciel-etoiles($n, $taille) {
+    $ombres: ();
+
+    @for $i from 1 through $n {
+        $x: math.random(1000) * .1vw;
+        $y: math.random(1000) * .1vh;
+        $ombres: list.append($ombres, $x $y 0 $taille rgba(241, 231, 214, (math.random(5) + 4) * .1), comma);
+    }
+
+    @return $ombres;
+}
+
+.ciel {
+    position: fixed;
+    inset: 0;
+    z-index: -1; // derrière tout le contenu
+    overflow: hidden;
+    pointer-events: none;
+    // le ciel se fond doucement vers le bas de l'écran
+    -webkit-mask: linear-gradient(#000 55%, transparent);
+    mask: linear-gradient(#000 55%, transparent);
+    transition: opacity .8s ease;
+
+    &__etoiles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        border-radius: 50%;
+
+        &--1 {
+            box-shadow: ciel-etoiles(120, .5px);
+        }
+
+        &--2 {
+            box-shadow: ciel-etoiles(55, 1px);
+        }
+
+        &--3 {
+            box-shadow: ciel-etoiles(14, 1.6px);
+            // les plus grosses ont un petit halo
+            filter: drop-shadow(0 0 3px rgba(251, 227, 166, .8));
+        }
+    }
+
+    &__filante {
+        position: absolute;
+        top: 14%;
+        left: 62%;
+        width: 130px;
+        height: 1.5px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, rgba(251, 227, 166, .9));
+        rotate: -24deg;
+        opacity: 0;
+
+        &--2 {
+            top: 32%;
+            left: 18%;
+            width: 90px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ciel__etoiles--1 {
+        animation: ciel-scintille 4.5s ease-in-out infinite alternate;
+    }
+
+    .ciel__etoiles--2 {
+        animation: ciel-scintille 3.2s ease-in-out -1.4s infinite alternate;
+    }
+
+    .ciel__etoiles--3 {
+        animation: ciel-scintille 2.4s ease-in-out -.7s infinite alternate;
+    }
+
+    .ciel__filante {
+        animation: filante 13s ease-in 4s infinite;
+
+        &--2 {
+            animation-duration: 19s;
+            animation-delay: 11s;
+        }
+    }
+}
+
+// en plein jour (thème clair), pas d'étoiles
+:root[data-theme="clair"] .ciel {
+    opacity: 0;
+}
+
+@keyframes ciel-scintille {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: .35;
+    }
+}
+
+@keyframes filante {
+    0%,
+    100% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    1% {
+        opacity: 1;
+    }
+
+    6% {
+        opacity: 0;
+        translate: -260px 116px; // file vers le bas à gauche, dans l'axe du trait
+    }
+}
