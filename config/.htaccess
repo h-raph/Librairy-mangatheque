@@ -1,0 +1,7 @@
+# Sécurité supplémentaire : ce dossier n'est jamais accessible depuis le navigateur
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

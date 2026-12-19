@@ -1,5 +1,6 @@
 node_modules/
-assets/covers/*
+public/assets/covers/*
 .claude
 config/config.alwaysdata.php
 .vscode/
+.DS_Store

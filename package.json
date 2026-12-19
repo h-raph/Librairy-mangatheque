@@ -2,8 +2,8 @@
   "name": "mangatheque",
   "private": true,
   "scripts": {
-    "build:css": "sass assets/scss/main.scss assets/css/main.css --style=compressed --source-map",
-    "watch:css": "sass assets/scss/main.scss assets/css/main.css --watch --source-map"
+    "build:css": "sass resources/scss/main.scss public/assets/css/main.css --style=compressed --source-map",
+    "watch:css": "sass resources/scss/main.scss public/assets/css/main.css --watch --source-map"
   },
   "devDependencies": {
     "sass": "^1.83.0"

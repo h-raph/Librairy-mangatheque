@@ -17,9 +17,14 @@ $config = [
     ],
 ];
 
-// Sur alwaysdata, les identifiants de config.alwaysdata.php remplacent ceux de MAMP
-$fichierEnLigne = __DIR__ . '/config.alwaysdata.php';
-if (str_ends_with($_SERVER['HTTP_HOST'] ?? '', '.alwaysdata.net') && is_file($fichierEnLigne)) {
+// Sur alwaysdata, les identifiants de config.alwaysdata.php remplacent ceux de MAMP.
+// Ce fichier n'est pas versionné dans git (voir .gitignore).
+$hote = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? 'localhost')[0]);
+$enLocal = in_array($hote, ['localhost', '127.0.0.1', '::1'], true) || str_ends_with($hote, '.local') || str_ends_with($hote, '.test');
+
+$fichierEnLigne = !$enLocal && str_ends_with($hote, '.alwaysdata.net') ? __DIR__ . '/config.alwaysdata.php' : null;
+
+if ($fichierEnLigne && is_file($fichierEnLigne)) {
     $config = array_replace_recursive($config, require $fichierEnLigne);
 }
 
