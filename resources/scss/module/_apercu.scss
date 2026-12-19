@@ -8,15 +8,15 @@
     gap: 14px;
     align-items: start;
     padding: 12px;
-    border: 1px solid var(--couleur-bordure);
-    border-left: 4px solid var(--couleur-accent);
+    border: 1px solid var(--couleur-accent);
     border-radius: var(--rayon-petit);
-    background: var(--couleur-papier);
+    background: var(--couleur-surface);
+    box-shadow: var(--ombre-legere);
 
     &__image {
         width: 80px;
         aspect-ratio: 2 / 3;
-        border: 1px solid var(--couleur-bordure);
+        border-radius: 8px;
         object-fit: cover;
     }
 

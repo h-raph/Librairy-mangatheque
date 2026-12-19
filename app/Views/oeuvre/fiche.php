@@ -71,7 +71,7 @@
         <?php endif; ?>
 
         <?php if ($oeuvre['resume']): ?>
-            <h2 class="fiche__sous-titre"><span class="fiche__kanji" aria-hidden="true">物語</span>Résumé</h2>
+            <h2 class="fiche__sous-titre"><span class="fiche__mot" aria-hidden="true">l'histoire</span>Résumé</h2>
             <p class="fiche__resume"><?= nl2br(e($oeuvre['resume'])) ?></p>
         <?php endif; ?>
 
@@ -90,7 +90,7 @@
 </article>
 
 <section class="panneau">
-    <h2 class="panneau__titre"><span class="panneau__kanji" aria-hidden="true">読書</span>Ma lecture</h2>
+    <h2 class="panneau__titre"><span class="panneau__mot" aria-hidden="true">où j'en suis</span>Ma lecture</h2>
     <form class="formulaire" method="post">
         <?= csrf_champ() ?>
         <input type="hidden" name="action" value="modifier">

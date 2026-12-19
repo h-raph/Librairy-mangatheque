@@ -1,5 +1,5 @@
 <header class="entete-page">
-    <span class="entete-page__kanji" aria-hidden="true">記録</span>
+    <p class="entete-page__mot" aria-hidden="true">nouvelle trouvaille</p>
     <div class="entete-page__textes">
         <h1 class="entete-page__titre">Ajouter une lecture</h1>
         <p class="entete-page__compteur">Cherche l'œuvre sur AniList pour récupérer automatiquement le résumé, la cover, les genres et le statut.</p>

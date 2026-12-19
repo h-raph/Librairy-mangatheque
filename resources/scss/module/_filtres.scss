@@ -4,18 +4,23 @@
 
 .filtres {
     @include cadre;
+    position: relative;
     display: grid;
     gap: 18px;
-    padding: 22px;
+    padding: 24px 22px 22px;
+
+    &::before {
+        @include scotch(90px, 3deg);
+    }
 
     &__titre {
-        font-size: 1.15rem;
+        font-size: 1.3rem;
     }
 
     // Sur bureau c'est un simple titre ; sur mobile il replie/déplie le panneau
     &__bascule {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 10px;
         width: 100%;
         padding: 0;
@@ -26,24 +31,27 @@
         cursor: default;
 
         @include sous(bureau) {
+            align-items: center;
             cursor: pointer;
         }
     }
 
-    &__kanji {
-        @include kanji(1.6rem);
+    // petit mot manuscrit devant le titre
+    &__mot {
+        @include main(1.5rem);
     }
 
-    // Nombre de filtres actifs, en petit sceau
+    // Nombre de filtres actifs, en pastille
     &__compte {
         display: inline-grid;
         place-items: center;
         min-width: 22px;
         height: 22px;
-        padding: 0 6px;
-        border-radius: var(--rayon-petit);
+        padding: 0 7px;
+        border-radius: var(--rayon-rond);
         font-size: 0.75rem;
-        color: var(--couleur-surface);
+        font-weight: 800;
+        color: var(--couleur-creme);
         background: var(--couleur-accent);
     }
 
@@ -82,7 +90,7 @@
 
     &__champ {
         @include champ;
-        padding: 9px 12px;
+        padding: 9px 13px;
     }
 
     &__puces {
@@ -95,7 +103,7 @@
         cursor: pointer;
 
         &:hover .filtres__puce-texte {
-            border-color: var(--couleur-texte);
+            border-color: var(--couleur-accent);
             color: var(--couleur-texte);
         }
     }
@@ -107,23 +115,25 @@
         pointer-events: none;
 
         &:checked + .filtres__puce-texte {
-            color: var(--couleur-surface);
+            color: var(--couleur-creme);
             background: var(--couleur-accent);
             border-color: var(--couleur-accent);
+            box-shadow: 0 2px 0 var(--couleur-accent-ombre);
         }
 
         &:focus-visible + .filtres__puce-texte {
-            outline: 2px solid var(--couleur-accent);
+            outline: 3px dashed var(--couleur-accent);
             outline-offset: 2px;
         }
     }
 
     &__puce-texte {
         display: inline-block;
-        padding: 4px 10px;
+        padding: 4px 11px;
         border: 1px solid var(--couleur-bordure);
-        border-radius: var(--rayon-petit);
+        border-radius: var(--rayon-rond);
         font-size: 0.8rem;
+        font-weight: 700;
         color: var(--couleur-texte-doux);
         background: var(--couleur-papier);
         transition: all var(--transition);
@@ -132,6 +142,6 @@
     &__actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
     }
 }

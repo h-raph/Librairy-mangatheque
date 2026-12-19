@@ -49,7 +49,7 @@
 .l-grille {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 32px 22px; // espace vertical pour les baguettes des rouleaux
+    gap: 36px 22px; // espace vertical pour le scotch des cartes
 
     @include sous(bureau) {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));

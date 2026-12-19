@@ -8,8 +8,8 @@
 
     &__label {
         font-family: var(--police-titre);
-        font-size: 1.1rem;
-        font-weight: 700;
+        font-size: 1.2rem;
+        font-weight: 800;
     }
 
     &__barre {
@@ -18,15 +18,15 @@
 
     &__champ {
         @include champ;
-        padding: 14px 44px 14px 16px;
-        border-width: 1px 1px 3px;
-        border-bottom-color: var(--couleur-texte);
+        padding: 14px 46px 14px 20px;
+        border-radius: var(--rayon-rond);
         font-size: 1.05rem;
+        box-shadow: 0 4px 0 var(--couleur-fond-2);
     }
 
     &__chargement {
         position: absolute;
-        right: 16px;
+        right: 18px;
         top: 50%;
         width: 18px;
         height: 18px;
@@ -58,12 +58,12 @@
         background: var(--couleur-surface);
         text-align: left;
         cursor: pointer;
-        transition: border-color var(--transition), background var(--transition);
+        transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 
         &:hover {
             border-color: var(--couleur-accent);
-            background: var(--couleur-papier);
-            box-shadow: inset 3px 0 0 var(--couleur-accent);
+            transform: translateX(4px);
+            box-shadow: var(--ombre-legere);
         }
     }
 
@@ -71,7 +71,7 @@
         flex-shrink: 0;
         width: 48px;
         height: 72px;
-        border: 1px solid var(--couleur-bordure);
+        border-radius: 8px;
         object-fit: cover;
         background: var(--couleur-surface-2);
     }
@@ -83,7 +83,7 @@
 
     &__titre {
         font-family: var(--police-titre);
-        font-weight: 700;
+        font-weight: 800;
     }
 
     &__meta {
@@ -93,7 +93,7 @@
 
     &__deja {
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 800;
         color: var(--couleur-succes);
     }
 

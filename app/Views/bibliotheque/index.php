@@ -3,7 +3,7 @@
         <form class="filtres" method="get" action="<?= e(url('/')) ?>" data-filtres>
             <h2 class="filtres__titre">
                 <button class="filtres__bascule" type="button" aria-expanded="true" aria-controls="filtres-contenu" data-filtres-bascule>
-                    <span class="filtres__kanji" aria-hidden="true">選</span>
+                    <span class="filtres__mot" aria-hidden="true">trier</span>
                     Filtres
                     <?php if ($nbFiltres): ?>
                         <span class="filtres__compte"><?= $nbFiltres ?></span>
@@ -87,7 +87,7 @@
 
     <section class="l-bibliotheque__contenu">
         <header class="entete-page">
-            <span class="entete-page__kanji" aria-hidden="true">書庫</span>
+            <p class="entete-page__mot" aria-hidden="true">mes lectures</p>
             <div class="entete-page__textes">
                 <h1 class="entete-page__titre">Ma bibliothèque</h1>
                 <p class="entete-page__compteur"><?= count($oeuvres) ?> œuvre<?= count($oeuvres) > 1 ? 's' : '' ?></p>
@@ -102,13 +102,15 @@
             </div>
         <?php elseif ($filtreActif): ?>
             <div class="vide">
-                <span class="vide__enso" aria-hidden="true">空</span>
+                <svg class="vide__chat" aria-hidden="true"><use href="#chat"/></svg>
+                <p class="vide__mot">rien par ici…</p>
                 <p class="vide__texte">Aucune œuvre ne correspond à ces filtres.</p>
                 <a class="bouton bouton--secondaire" href="<?= e(url('/')) ?>">Réinitialiser les filtres</a>
             </div>
         <?php else: ?>
             <div class="vide">
-                <span class="vide__enso" aria-hidden="true">空</span>
+                <svg class="vide__chat" aria-hidden="true"><use href="#chat"/></svg>
+                <p class="vide__mot">le chat s'ennuie…</p>
                 <p class="vide__texte">Ta bibliothèque est vide pour l'instant.</p>
                 <a class="bouton bouton--principal" href="<?= e(url('ajouter')) ?>">Ajouter ma première lecture</a>
             </div>

@@ -1,4 +1,4 @@
-// Module : carte — chaque œuvre est un rouleau suspendu (kakejiku)
+// Module : carte — chaque œuvre est une photo-carte tenue par un morceau de scotch
 
 @use "../abstracts/mixins" as *;
 
@@ -6,19 +6,27 @@
     position: relative;
     padding: 8px 8px 0;
     border: 1px solid var(--couleur-bordure);
-    border-radius: var(--rayon-petit);
+    border-radius: 18px;
     background: var(--couleur-surface);
-    box-shadow: 0 6px 14px rgb(60 40 20 / 0.12);
-    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--ombre-legere);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow var(--transition);
 
     &::before {
-        @include baguette;
-        top: -5px;
+        @include scotch(64px, -4deg);
+    }
+
+    // une carte sur deux penche de l'autre côté, comme posée à la main
+    &:nth-child(even)::before {
+        transform: translateX(-50%) rotate(5deg);
     }
 
     &:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px) rotate(-.8deg);
         box-shadow: var(--ombre);
+    }
+
+    &:nth-child(even):hover {
+        transform: translateY(-5px) rotate(.8deg);
     }
 
     &__lien {
@@ -30,7 +38,7 @@
     &__couverture {
         position: relative;
         aspect-ratio: 2 / 3;
-        border: 1px solid var(--couleur-bordure);
+        border-radius: 12px;
         background: var(--couleur-surface-2);
         overflow: hidden;
     }
@@ -43,15 +51,13 @@
     }
 
     &:hover &__image {
-        transform: scale(1.04);
+        transform: scale(1.05);
     }
 
-    // Le type est apposé comme un sceau, légèrement de travers
     &__type {
         position: absolute;
         top: 8px;
         right: 8px;
-        transform: rotate(4deg);
     }
 
     &__corps {
@@ -68,7 +74,7 @@
     &__titre {
         @include line-clamp(2);
         font-size: 1rem;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     &__meta {
@@ -87,8 +93,9 @@
         color: var(--couleur-texte-doux);
 
         &:not(:last-child)::after {
-            content: " ・";
+            content: " ·";
             color: var(--couleur-accent);
+            font-weight: 800;
         }
     }
 }
