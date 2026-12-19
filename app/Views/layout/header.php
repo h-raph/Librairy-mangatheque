@@ -50,6 +50,7 @@
             </a>
             <nav class="nav" aria-label="Navigation principale">
                 <a class="nav__lien <?= $pageActive === 'bibliotheque' ? 'is-active' : '' ?>" href="<?= e(url('/')) ?>">Bibliothèque</a>
+                <a class="nav__lien nav__lien--externe" href="https://portfolio-two-zeta-45.vercel.app/index.html" target="_blank" rel="noopener" aria-label="Portfolio (s'ouvre dans un nouvel onglet)">Portfolio<span class="nav__fleche" aria-hidden="true">↗</span></a>
                 <a class="nav__lien nav__lien--cta <?= $pageActive === 'ajouter' ? 'is-active' : '' ?>" href="<?= e(url('ajouter')) ?>">+ Ajouter</a>
             </nav>
             <!-- bouton soleil / lune : bascule entre le thème nuit et le thème clair (theme.js) -->

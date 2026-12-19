@@ -1,5 +1,6 @@
 // Module : filtres
 
+@use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .filtres {
@@ -75,6 +76,34 @@
         gap: 18px;
     }
 
+    // Sur bureau : le panneau tient dans l'écran et son contenu défile
+    // indépendamment de la grille (le titre et le scotch restent en place)
+    @include dessus(bureau) {
+        grid-template-rows: auto minmax(0, 1fr);
+        max-height: calc(100vh - #{$hauteur-header} - 48px);
+
+        &__contenu {
+            overflow-y: auto;
+            overscroll-behavior: contain; // la page ne défile pas en arrivant au bout
+            // marge interne pour que les focus (ombre, pointillés) ne soient pas coupés
+            margin: -6px;
+            padding: 6px 10px 0 6px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--couleur-bordure) transparent;
+        }
+
+        // Les boutons restent visibles en bas pendant le défilement
+        &__actions {
+            position: sticky;
+            bottom: 0;
+            z-index: 1;
+            margin-inline: -6px -10px;
+            padding: 12px 10px 6px 6px;
+            background: var(--couleur-surface);
+            box-shadow: 0 -10px 12px -10px rgba(0, 0, 0, .15);
+        }
+    }
+
     &__groupe {
         display: grid;
         gap: 6px;
@@ -91,6 +120,32 @@
     &__champ {
         @include champ;
         padding: 9px 13px;
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--couleur-accent) 55%, var(--couleur-bordure));
+        }
+
+        // Listes déroulantes (tri, type, statut) : curseur main + flèche dessinée
+        &:is(select) {
+            --fleche: var(--couleur-texte-doux);
+            appearance: none;
+            cursor: pointer;
+            padding-right: 34px;
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--fleche) 50%),
+                linear-gradient(135deg, var(--fleche) 50%, transparent 50%);
+            background-position:
+                calc(100% - 19px) 55%,
+                calc(100% - 14px) 55%;
+            background-size: 5px 5px;
+            background-repeat: no-repeat;
+
+            &:hover,
+            &:focus {
+                --fleche: var(--couleur-accent);
+                background-color: color-mix(in srgb, var(--couleur-accent) 6%, var(--couleur-papier));
+            }
+        }
     }
 
     &__puces {

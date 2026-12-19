@@ -35,6 +35,13 @@
             width: 100%;
         }
 
+        // Lien vers le portfolio (ouvre un nouvel onglet) : petite flèche qui s'envole au survol
+        &--externe {
+            display: inline-flex;
+            align-items: baseline;
+            gap: .2em;
+        }
+
         // « + Ajouter » : petit bouton orange en relief
         &--cta {
             padding: .45rem 1rem;
@@ -62,5 +69,17 @@
                 padding: .4rem .75rem;
             }
         }
+    }
+
+    &__fleche {
+        display: inline-block;
+        font-size: .85em;
+        color: var(--couleur-accent);
+        transition: transform .25s ease;
+    }
+
+    &__lien--externe:hover .nav__fleche,
+    &__lien--externe:focus-visible .nav__fleche {
+        transform: translate(2px, -2px);
     }
 }

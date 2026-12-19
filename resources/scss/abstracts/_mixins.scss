@@ -8,6 +8,13 @@
     }
 }
 
+// Media query "au-dessus de" : @include dessus(bureau) { … }
+@mixin dessus($point) {
+    @media (min-width: map.get($breakpoints, $point) + 1px) {
+        @content;
+    }
+}
+
 // Coupe un texte après $lignes lignes avec "…"
 @mixin line-clamp($lignes) {
     display: -webkit-box;
